@@ -74,12 +74,13 @@ def collect():
     # 「初めて開いた画面が圏外だと絵が無い」ことになる。合計450KB程度なので先に入れる。
     # map はマップのタイル (§20)。styles.css から参照しているので、
     # index.html を辿るだけでは拾えない。bg と同じ理由でここに並べる。
-    for sub in ('ui', 'characters', 'enemies', 'pwa', 'bg', 'map'):
+    # fonts は見出しの明朝 (UIの洗練)。styles.css の @font-face から読むので、これも辿れない。
+    for sub in ('ui', 'characters', 'enemies', 'pwa', 'bg', 'map', 'fonts'):
         d = os.path.join(ROOT, 'assets', sub)
         if not os.path.isdir(d):
             continue
         for name in sorted(os.listdir(d)):
-            if name.lower().endswith(('.svg', '.png', '.webp')):
+            if name.lower().endswith(('.svg', '.png', '.webp', '.woff2')):
                 out.append('./assets/%s/%s' % (sub, name))
 
     # 重複を消しつつ順番は保つ

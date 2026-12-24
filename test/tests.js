@@ -13941,7 +13941,7 @@
       // 名前の一覧を手で持つと必ず古くなるので、**ソースを読んで突き合わせる**。
       .then(() => Promise.all(
         ['../src/ui/base.js', '../src/ui/battle.js', '../src/ui/worldmap.js',
-          '../src/ui/widgets.js', '../src/main.js']
+          '../src/ui/widgets.js', '../src/ui/treemap.js', '../src/main.js']
           .map((f) => fetch(f)
             .then((r) => (r.ok ? r.text() : Promise.reject(new Error(f + ' HTTP ' + r.status))))
             .then((text) => ({ f, text })))
@@ -14401,6 +14401,25 @@
         })
         .catch((e) => {
           check('本体が読む JS を確認できた', false, String(e && e.message));
+        }))
+      // ── 見出しの明朝に、データの字が全部入っているか (UIの洗練 2026-12) ──
+      //
+      // 明朝は使う字だけに絞って同梱している（tools/build_heading_font.py）。
+      // 名前に新しい字を使うと、その字だけ端末のゴシックで出て、1つの名前の中で字体が混ざる。
+      // 落ちたら build_heading_font.py を回し直す。
+      .then(() => fetch('../assets/fonts/hs-mincho-chars.txt')
+        .then((r) => (r.ok ? r.text() : Promise.reject(new Error('hs-mincho-chars.txt HTTP ' + r.status))))
+        .then((have) => {
+          const set = new Set(Array.from(have));
+          const missing = [];
+          for (const c of new Set(Array.from(JSON.stringify(RPG.data)))) {
+            if (c.codePointAt(0) >= 0x3000 && !set.has(c)) missing.push(c);
+          }
+          check('見出しの明朝: データに出てくる字が全部入っている', missing.length === 0,
+            missing.length ? `無い字 ${missing.length}: ${missing.slice(0, 40).join('')}` : `${set.size} 字`);
+        })
+        .catch((e) => {
+          check('見出しの明朝: 字の一覧を読めた', false, String(e && e.message));
         }))
       .then(() => onDone(results));
   }

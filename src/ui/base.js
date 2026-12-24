@@ -4314,15 +4314,10 @@ ${nextCost.toLocaleString()} G
       ),
       open ? h('p.class-flavor', { text: cur.flavor }) : null,
 
-      // 共通枝。どの派生を選んでも取れる。
-      open ? h('div.class-nodes',
-        cur.nodes.filter((/** @type {any} */ n) => !n.branch)
-          .map((n) => classNodeCard(root, charSave, n, cur))) : null,
-
-      // 派生 (§12)。3つのうち1つしか選べないので、
-      // **選ぶ前に3つとも中身が見える** ようにしてある。
+      // 幹から派生3本に分かれる木 (UIの洗練 2026-12)。押したノードの札（振る・戻す）を下に出す。
+      // 派生は3つのうち1つしか選べないので、**選ぶ前に3つとも中身が見える** ようにしてある。
       // 見えないまま1つ振ったら他が消えた、という驚き方をさせないため。
-      open ? classBranches(root, charSave, cur) : null,
+      open ? classTree(root, charSave, cur) : null,
 
       open ? h('div.class-actions',
         W.button('クラスポイントを振り直す', () => {
@@ -4442,35 +4437,66 @@ ${nextCost.toLocaleString()} G
    *
    * @param {any} root @param {any} charSave @param {any} cur クラス定義
    */
-  function classBranches(root, charSave, cur) {
-    const list = RPG.klass.branches(charSave.klass);
-    if (!list.length) return null;
-    const chosen = RPG.klass.chosenBranch(charSave);
+  /** クラスの木で選んでいるノード */
+  /** @type {string|null} */
+  let classSel = null;
 
-    return h('div.class-branches',
+  /**
+   * クラスを木の形で描く。幹 → 分かれ目 → 派生3本。
+   * 札を3列に並べると説明とボタンで狭すぎるので、木は小さな札で描き、
+   * 押したノードだけ、一覧と同じ札（classNodeCard）を下に出す。振る処理は新しく書かない。
+   * @param {HTMLElement} root @param {any} charSave @param {any} cur
+   */
+  function classTree(root, charSave, cur) {
+    const list = RPG.klass.branches(charSave.klass);
+    const chosen = RPG.klass.chosenBranch(charSave);
+    const kt = charSave.klassTree || {};
+    if (classSel && !cur.nodes.some((/** @type {any} */ n) => n.id === classSel)) classSel = null;
+    /** @param {any} n @param {boolean} closed */
+    const chip = (n, closed) => {
+      const lv = kt[n.id] || 0;
+      const can = RPG.klass.canInvest(charSave, n.id).ok;
+      return h('button.ct-node'
+        + (lv > 0 ? '.is-on' : '') + (lv >= n.maxLevel ? '.is-max' : '') + (can ? '.is-can' : '')
+        + (closed ? '.is-closed' : '') + (classSel === n.id ? '.is-sel' : ''), {
+        'aria-pressed': classSel === n.id ? 'true' : 'false',
+        onClick: () => { classSel = classSel === n.id ? null : n.id; render(root); },
+      },
+        h('span.ct-name', { text: n.name }),
+        h('span.ct-level', { text: `${lv}/${n.maxLevel}` }));
+    };
+    const sel = classSel ? cur.nodes.find((/** @type {any} */ n) => n.id === classSel) : null;
+    const lit = list.map((/** @type {any} */ b) => chosen === b.id);
+    const xs = [50, 150, 250];
+    const fork = `<svg viewBox="0 0 300 36" preserveAspectRatio="none" aria-hidden="true">`
+      + '<defs><linearGradient id="ct-iri" x1="0" x2="1"><stop offset="0" stop-color="#7fd6a6"/><stop offset=".5" stop-color="#4fb3d0"/><stop offset="1" stop-color="#9a84e6"/></linearGradient></defs>'
+      + xs.slice(0, list.length).map((x, i) =>
+        `<path d="M150,0 C150,20 ${x},16 ${x},36" class="ct-fork${lit[i] ? ' is-lit' : ''}" vector-effect="non-scaling-stroke"/>`).join('')
+      + '</svg>';
+    const forkBox = h('div.ct-fork');
+    forkBox.innerHTML = fork;
+    return h('div.class-tree',
+      h('div.ct-trunk', { 'aria-label': '幹（どの派生でも取れる）' },
+        cur.nodes.filter((/** @type {any} */ n) => !n.branch).map((n) => chip(n, false))),
+      list.length ? forkBox : null,
+      list.length ? h('div.ct-branches', list.map((/** @type {any} */ b) => {
+        const closed = chosen !== null && chosen !== b.id;
+        const nodes = cur.nodes.filter((/** @type {any} */ n) => n.branch === b.id);
+        const need = nodes.reduce((/** @type {number} */ a, /** @type {any} */ n) => a + n.cost * n.maxLevel, 0);
+        return h('div.ct-branch' + (closed ? '.is-closed' : '') + (chosen === b.id ? '.is-chosen' : ''),
+          h('div.ct-branch-head',
+            h('b', { text: b.name }),
+            h('span', { text: chosen === b.id ? '選択中' : closed ? '選べない' : `全${need}CP` })),
+          h('p.ct-branch-desc', { text: b.desc }),
+          nodes.map((n) => chip(n, closed)));
+      })) : null,
       h('p.hint.hint-sm', {
         text: chosen
           ? '派生は1つだけ。他へ移るには、振ったぶんを戻すか転職すること。'
           : '派生は3つのうち1つだけ選べる。1点でも振ると、残りは選べなくなる。',
       }),
-      ...list.map((/** @type {any} */ b) => {
-        const locked = chosen !== null && chosen !== b.id;
-        const nodes = cur.nodes.filter((/** @type {any} */ n) => n.branch === b.id);
-        const need = nodes.reduce(
-          (/** @type {number} */ a, /** @type {any} */ n) => a + n.cost * n.maxLevel, 0);
-        return h('div.class-branch' + (locked ? '.is-locked' : '')
-          + (chosen === b.id ? '.is-chosen' : ''),
-          h('div.class-branch-head',
-            h('b', { text: b.name }),
-            h('span.hint.hint-sm', {
-              text: chosen === b.id ? '選択中'
-                : locked ? '選べない' : `全${need}CP`,
-            })
-          ),
-          h('p.hint.hint-sm', { text: b.desc }),
-          h('div.class-nodes', nodes.map((n) => classNodeCard(root, charSave, n, cur)))
-        );
-      })
+      sel ? h('div.ct-detail', classNodeCard(root, charSave, sel, cur))
+        : h('p.hint.hint-sm', { text: 'ノードを押すと、ここに効果と「投資」「戻す」が出る。' })
     );
   }
 
@@ -4519,6 +4545,15 @@ ${nextCost.toLocaleString()} G
    * 投資して再描画されても見ていた場所が飛ばないようにしている。
    */
 
+  /**
+   * ツリーの見せ方。'map' = 星図（既定）、'list' = 分類ごとの一覧。
+   * 星図は全体の形を見る道具で、一覧は文字で探して比べる道具。どちらも同じ規則で振る。
+   */
+  let treeView = 'map';
+  /** 星図で選んでいるノードのID。下に札を出す */
+  /** @type {string|null} */
+  let treeSel = null;
+
   /** いま開いているティア */
   let treeTier = 'basic';
   /** 検索語（ノード名と説明文にかかる） */
@@ -4560,7 +4595,54 @@ ${nextCost.toLocaleString()} G
    * @param {HTMLElement} root
    * @param {any} charSave
    */
+  /** 星図と一覧の切り替え。両方の見せ方の頭に置く @param {HTMLElement} root */
+  function treeViewSwitch(root) {
+    return h('div.tree-view-switch', { role: 'group', 'aria-label': 'ツリーの見せ方' },
+      [{ id: 'map', label: '星図' }, { id: 'list', label: '一覧' }].map((v) =>
+        h('button.filter-chip' + (treeView === v.id ? '.is-on' : ''), {
+          text: v.label,
+          'aria-pressed': treeView === v.id ? 'true' : 'false',
+          onClick: () => { treeView = v.id; render(root); },
+        })));
+  }
+
+  /**
+   * 星図 (UIの洗練 2026-12)。描くのは src/ui/treemap.js、振るのは下に出す nodeCard（一覧と同じ札）。
+   * 規則・振る処理を新しく書かないので、一覧と星図で振れる・振れないが食い違うことがない。
+   * @param {HTMLElement} root @param {any} charSave
+   */
+  function treeMap(root, charSave) {
+    const tree = charSave.tree || {};
+    const mapBox = h('div.tree-map');
+    const detailBox = h('div.tree-map-detail');
+    const paint = () => {
+      replace(mapBox, RPG.ui.treemap.view({
+        charSave, selectedId: treeSel, query: treeQuery,
+        onSelect: (/** @type {string} */ id) => { treeSel = treeSel === id ? null : id; paint(); },
+      }));
+      const n = treeSel ? RPG.tree.node(treeSel) : null;
+      replace(detailBox, n
+        ? nodeCard(root, charSave, n, RPG.tree.tierUnlocked(tree, n.tier), true, null)
+        : h('p.hint', { text: 'ノードを押すと、ここに効果と「投資」「戻す」が出る。扇が分類、内側の輪から初級・中級・上級。光っている線が振った系統。' }));
+    };
+    paint();
+    return h('div.tree-browser.is-map',
+      treeViewSwitch(root),
+      h('div.tree-tools',
+        h('input.tree-search', {
+          type: 'search',
+          placeholder: '星図の中を探す（例: クリティカル率、毒、上限突破）',
+          value: treeQuery,
+          onInput: (/** @type {any} */ e) => { treeQuery = e.target.value; paint(); },
+        })
+      ),
+      mapBox,
+      detailBox
+    );
+  }
+
   function treeBrowser(root, charSave) {
+    if (treeView === 'map' && RPG.ui && RPG.ui.treemap) return treeMap(root, charSave);
     const tree = charSave.tree || {};
     const allTiers = treeTier === ALL_TIERS;
 
@@ -4663,6 +4745,7 @@ ${nextCost.toLocaleString()} G
     paint();
 
     return h('div.tree-browser',
+      treeViewSwitch(root),
       // --- ティアの切り替え ---
       h('div.tier-tabs',
         // 軸を端から端まで見るための「すべて」。

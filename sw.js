@@ -128,6 +128,7 @@ const PRECACHE = [
   './src/ui/facecrop.js',
   './src/ui/artsource.js',
   './src/ui/widgets.js',
+  './src/ui/treemap.js',
   './src/ui/base.js',
   './src/ui/battle.js',
   './src/ui/worldmap.js',
@@ -323,6 +324,7 @@ const PRECACHE = [
   './assets/map/tile-stair.webp',
   './assets/map/tile-wall.webp',
   './assets/map/tile-water.webp',
+  './assets/fonts/hs-mincho-bold.woff2',
 ];
 
 self.addEventListener('install', (event) => {

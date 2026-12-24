@@ -141,9 +141,11 @@
     const story = RPG.state.mode() === 'story';
     replace($('#topbar-left'),
       h('span.logo', { text: '灰銀の継承者' }),
+      // 周回側は既定なので何も出さない。以前は字間を空けた英字（HACK & SLASH）を置いていたが、
+      // 情報を持たない飾りのラベルだった（UIの洗練 2026-12）。
       story
         ? h('span.mode-badge', { text: '物語モード', title: '周回側の進行は別に残っています' })
-        : h('span.logo-sub', { text: 'HACK & SLASH' })
+        : null
     );
 
     replace($('#topbar-right'),

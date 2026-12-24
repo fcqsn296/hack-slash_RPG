@@ -50,7 +50,7 @@
      色の層 / 幾何の層 / 粒子の層 を重ねて奥行きを出している。 */
   --edge: 14px;                       /* 斜めカットの深さ */
   --sheen: rgba(255, 255, 255, 0.055); /* パネル上端の光沢 */
-  --glow-gold: 0 0 24px -6px rgba(255, 106, 43, 0.55);
+  --glow-gold: 0 0 24px -6px rgba(201, 204, 208, 0.55);
   --glow-accent: 0 0 24px -6px rgba(110, 168, 255, 0.5);
 }
 
@@ -76,7 +76,7 @@ body::before {
   inset: -10%;
   background:
     radial-gradient(900px 520px at 15% -5%, rgba(110, 168, 255, 0.13), transparent 62%),
-    radial-gradient(760px 460px at 92% 2%, rgba(240, 193, 75, 0.11), transparent 62%),
+    radial-gradient(760px 460px at 92% 2%, rgba(201, 204, 208, 0.11), transparent 62%),
     radial-gradient(1000px 700px at 50% 110%, rgba(150, 110, 255, 0.10), transparent 65%);
   pointer-events: none;
   z-index: 0;
@@ -181,11 +181,11 @@ body::after {
    一番長く見られる帯なので、ここの密度が画面全体の印象を決める。 */
 #topbar {
   /* 帯の下に細い金の線を1本通す。境界がはっきりして情報が締まる */
-  box-shadow: 0 1px 0 rgba(240, 193, 75, 0.14), 0 14px 30px -26px rgba(0, 0, 0, 1);
+  box-shadow: 0 1px 0 rgba(201, 204, 208, 0.14), 0 14px 30px -26px rgba(0, 0, 0, 1);
 }
 .logo {
   /* 文字そのものが光っているように見せる */
-  filter: drop-shadow(0 0 12px rgba(240, 193, 75, 0.28));
+  filter: drop-shadow(0 0 12px rgba(201, 204, 208, 0.28));
 }
 .currency {
   position: relative;
@@ -228,12 +228,12 @@ body::after {
 
 .btn-primary {
   border-color: var(--gold-dim);
-  background: linear-gradient(180deg, #3a2f10, #241c08);
+  background: linear-gradient(180deg, #3d3b37, #2d2b28);
   color: var(--gold);
 }
 .btn-primary:hover:not(:disabled) {
   border-color: var(--gold);
-  box-shadow: 0 0 0 3px rgba(240, 193, 75, 0.15);
+  box-shadow: 0 0 0 3px rgba(201, 204, 208, 0.15);
 }
 .btn-ghost { background: transparent; color: var(--text-dim); }
 
@@ -537,13 +537,13 @@ h4 { font-size: 12px; color: var(--text-dim); margin: 0 0 6px; }
   position: absolute;
   inset: 0 0 2px;
   border-radius: inherit;
-  background: linear-gradient(180deg, transparent 30%, rgba(240, 193, 75, 0.16));
+  background: linear-gradient(180deg, transparent 30%, rgba(201, 204, 208, 0.16));
   opacity: 0;
   transition: opacity 0.18s;
   pointer-events: none;
 }
 .tab.is-active::before { opacity: 1; }
-.tab.is-active { text-shadow: 0 0 14px rgba(240, 193, 75, 0.45); }
+.tab.is-active { text-shadow: 0 0 14px rgba(201, 204, 208, 0.45); }
 
 .pane { animation: fade-up 0.22s ease; }
 @keyframes fade-up {
@@ -757,7 +757,7 @@ h4 { font-size: 12px; color: var(--text-dim); margin: 0 0 6px; }
   margin-bottom: 16px;
   border: 1px solid var(--gold-dim);
   border-radius: var(--radius);
-  background: rgba(240, 193, 75, 0.08);
+  background: rgba(201, 204, 208, 0.08);
   font-size: 13px;
 }
 .nudge span { flex: 1; }
@@ -833,7 +833,7 @@ h4 { font-size: 12px; color: var(--text-dim); margin: 0 0 6px; }
   background: linear-gradient(180deg, var(--bg-panel-2), var(--bg-panel));
   transition: border-color 0.15s, transform 0.1s;
 }
-.item-card.is-selected { box-shadow: 0 0 0 2px rgba(240, 193, 75, 0.35) inset; }
+.item-card.is-selected { box-shadow: 0 0 0 2px rgba(201, 204, 208, 0.35) inset; }
 .item-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .item-name { font-weight: 700; font-size: 14px; }
 .item-sub { display: flex; align-items: center; gap: 6px; margin: 4px 0 8px; font-size: 11px; color: var(--text-dim); }
@@ -927,7 +927,7 @@ h4 { font-size: 12px; color: var(--text-dim); margin: 0 0 6px; }
   cursor: pointer;
 }
 .char-row:hover { border-color: var(--line); }
-.char-row.is-active { border-color: var(--ember); background: #2a1409; }
+.char-row.is-active { border-color: var(--ember); background: #36332f; }
 .char-row-info { display: grid; }
 .char-row-info .name { font-size: 13px; font-weight: 600; }
 .char-row-info .sub { font-size: 11px; color: var(--text-dim); }
@@ -1134,7 +1134,7 @@ h4 { font-size: 12px; color: var(--text-dim); margin: 0 0 6px; }
 .pill.is-on {
   color: var(--gold);
   border-color: var(--gold-dim);
-  background: rgba(240, 193, 75, 0.12);
+  background: rgba(201, 204, 208, 0.12);
 }
 
 .breakdown { display: flex; flex-wrap: wrap; gap: 5px; }
@@ -1267,7 +1267,7 @@ h4 { font-size: 12px; color: var(--text-dim); margin: 0 0 6px; }
   display: flex; gap: 8px; flex-wrap: wrap; align-items: baseline;
   padding: 7px 10px;
   border-radius: 8px;
-  background: rgba(240, 193, 75, 0.07);
+  background: rgba(201, 204, 208, 0.07);
 }
 .quest-reward-label { font-size: 11px; color: var(--gold); font-weight: 700; }
 .quest-reward-body { font-size: 12.5px; }
@@ -1362,7 +1362,7 @@ h4 { font-size: 12px; color: var(--text-dim); margin: 0 0 6px; }
   align-items: baseline;
   padding: 7px 10px;
   border-radius: 8px;
-  background: rgba(240, 193, 75, 0.07);
+  background: rgba(201, 204, 208, 0.07);
   font-size: 12px;
 }
 .tower-next em { font-style: normal; color: var(--gold); font-weight: 700; font-size: 11px; }
@@ -1397,7 +1397,7 @@ h4 { font-size: 12px; color: var(--text-dim); margin: 0 0 6px; }
 .item-plus {
   padding: 0 5px;
   border-radius: 4px;
-  background: rgba(240, 193, 75, 0.18);
+  background: rgba(201, 204, 208, 0.18);
   color: var(--gold);
   font-size: 11px;
   font-weight: 700;
@@ -1496,8 +1496,8 @@ h4 { font-size: 12px; color: var(--text-dim); margin: 0 0 6px; }
   transition: border-color .2s, background .2s;
 }
 .combo-meter.is-on {
-  border-color: rgba(240, 193, 75, 0.55);
-  background: rgba(240, 193, 75, 0.1);
+  border-color: rgba(201, 204, 208, 0.55);
+  background: rgba(201, 204, 208, 0.1);
 }
 .combo-label { color: var(--text-dim); font-weight: 600; }
 .combo-pips { display: flex; gap: 3px; }
@@ -1892,7 +1892,7 @@ h4 { font-size: 12px; color: var(--text-dim); margin: 0 0 6px; }
   flex-wrap: wrap;
   padding: 9px 11px;
   border-radius: 8px;
-  background: rgba(240, 193, 75, 0.07);
+  background: rgba(201, 204, 208, 0.07);
   font-size: 12.5px;
 }
 
@@ -1916,7 +1916,7 @@ h4 { font-size: 12px; color: var(--text-dim); margin: 0 0 6px; }
   padding: 6px 16px;
   border: 1px solid var(--gold-dim);
   border-radius: 10px;
-  background: #241c08;
+  background: #2d2b28;
 }
 .sp-value { font-size: 24px; font-weight: 700; color: var(--gold); line-height: 1.1; }
 .sp-label { font-size: 10px; color: var(--text-dim); }
@@ -1943,7 +1943,7 @@ h4 { font-size: 12px; color: var(--text-dim); margin: 0 0 6px; }
 .element-notes { display: flex; flex-wrap: wrap; gap: 5px; }
 .chip-strategy { color: #ffb8f0; border-color: #ffb8f055; }
 .chip-passive { color: #9ad8ff; border-color: #9ad8ff55; }
-.chip-granted { color: var(--gold); border-color: var(--gold-dim); background: rgba(240, 193, 75, 0.10); }
+.chip-granted { color: var(--gold); border-color: var(--gold-dim); background: rgba(201, 204, 208, 0.10); }
 .chip-active { color: #ffd0a0; border-color: #ffd0a055; }
 /* ノードの軸タグ。押すとその軸だけに絞れるので、押せることが分かる形にする */
 .chip-cat {
@@ -2218,7 +2218,7 @@ h4 { font-size: 12px; color: var(--text-dim); margin: 0 0 6px; }
 .cat-chip.is-on {
   border-color: var(--gold);
   color: var(--gold);
-  background: rgba(240, 193, 75, 0.10);
+  background: rgba(201, 204, 208, 0.10);
 }
 
 .tier-locked-note {
@@ -2344,12 +2344,12 @@ h4 { font-size: 12px; color: var(--text-dim); margin: 0 0 6px; }
   100% { transform: translateX(0); box-shadow: 0 0 0 0 rgba(255, 90, 90, 0); }
 }
 @keyframes card-hit-hard {
-  0%   { transform: translate(0, 0) scale(1); box-shadow: 0 0 0 0 rgba(240, 193, 75, 0); }
-  10%  { transform: translate(-10px, -3px) scale(1.05); box-shadow: 0 0 0 5px rgba(240, 193, 75, 0.6); }
+  0%   { transform: translate(0, 0) scale(1); box-shadow: 0 0 0 0 rgba(201, 204, 208, 0); }
+  10%  { transform: translate(-10px, -3px) scale(1.05); box-shadow: 0 0 0 5px rgba(201, 204, 208, 0.6); }
   28%  { transform: translate(9px, 2px) scale(1.02); }
   48%  { transform: translate(-5px, 0) scale(1); }
   70%  { transform: translate(3px, 0); }
-  100% { transform: translate(0, 0); box-shadow: 0 0 0 0 rgba(240, 193, 75, 0); }
+  100% { transform: translate(0, 0); box-shadow: 0 0 0 0 rgba(201, 204, 208, 0); }
 }
 @keyframes card-blocked {
   0%, 100% { box-shadow: 0 0 0 0 rgba(143, 232, 255, 0); }
@@ -2622,7 +2622,7 @@ h4 { font-size: 12px; color: var(--text-dim); margin: 0 0 6px; }
 }
 /* ボスは一回り大きく見せる */
 .enemy-card:has(.enemy-art.is-boss) { width: 196px; }
-.enemy-art.is-boss { box-shadow: inset 0 0 0 2px rgba(240, 193, 75, 0.55); }
+.enemy-art.is-boss { box-shadow: inset 0 0 0 2px rgba(201, 204, 208, 0.55); }
 .enemy-art.is-boss + .enemy-info .name { color: var(--gold); }
 
 @keyframes pulse-target {
@@ -2693,13 +2693,13 @@ h4 { font-size: 12px; color: var(--text-dim); margin: 0 0 6px; }
   background: rgba(10, 12, 17, 0.62);
   transition: border-color 0.15s, transform 0.1s, opacity 0.3s;
 }
-.party-card.is-active { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(240, 193, 75, 0.14); }
+.party-card.is-active { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201, 204, 208, 0.14); }
 .party-card.is-dead { opacity: 0.3; filter: grayscale(1); }
 .party-card.is-targetable { cursor: pointer; border-color: var(--ok); animation: pulse-ally 1.1s ease-in-out infinite; }
 /* 顔は「掛かっているものを見る」入口 (§14.3)。
    カードの当たり判定（対象の選択）とは別なので、押せることが分かる程度に留める。 */
 .is-inspect { cursor: pointer; transition: box-shadow 0.15s, transform 0.08s; }
-.is-inspect:hover { box-shadow: 0 0 0 2px rgba(240, 193, 75, 0.5); }
+.is-inspect:hover { box-shadow: 0 0 0 2px rgba(201, 204, 208, 0.5); }
 .is-inspect:active { transform: scale(0.96); }
 .is-inspect:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 
@@ -2763,7 +2763,7 @@ h4 { font-size: 12px; color: var(--text-dim); margin: 0 0 6px; }
 }
 .skill-btn:hover {
   border-color: var(--gold);
-  box-shadow: 0 0 0 3px rgba(240, 193, 75, 0.12);
+  box-shadow: 0 0 0 3px rgba(201, 204, 208, 0.12);
   transform: translateY(-1px);
 }
 .skill-btn:active { transform: translateY(0); }
@@ -2798,9 +2798,9 @@ h4 { font-size: 12px; color: var(--text-dim); margin: 0 0 6px; }
 .manual-bonus {
   align-self: center;
   padding: 3px 12px;
-  border: 1px solid rgba(240, 193, 75, 0.55);
+  border: 1px solid rgba(201, 204, 208, 0.55);
   border-radius: 999px;
-  background: rgba(240, 193, 75, 0.12);
+  background: rgba(201, 204, 208, 0.12);
   color: #f0c14b;
   font-size: 12px;
   font-weight: 700;
@@ -2860,7 +2860,7 @@ h4 { font-size: 12px; color: var(--text-dim); margin: 0 0 6px; }
 .name-input:focus {
   outline: none;
   border-color: var(--gold);
-  box-shadow: 0 0 0 3px rgba(240, 193, 75, 0.16);
+  box-shadow: 0 0 0 3px rgba(201, 204, 208, 0.16);
 }
 .name-error { min-height: 16px; margin: 0; font-size: 11px; color: var(--danger); }
 .modal-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
@@ -3649,7 +3649,7 @@ body.has-backdrop { background: transparent; }
 .sp-bar-value {
   font-size: 26px; font-weight: 800; line-height: 1;
   color: var(--ember-hot); font-variant-numeric: tabular-nums;
-  text-shadow: 0 0 18px rgba(255, 106, 43, .45);
+  text-shadow: 0 0 18px rgba(201, 204, 208, .45);
 }
 .sp-bar-label { font-size: 12px; font-weight: 700; color: var(--text); }
 .sp-bar-sub { font-size: 11px; color: var(--text-dim); }
@@ -4828,3 +4828,236 @@ body.has-backdrop { background: transparent; }
   display: flex; flex-wrap: wrap; gap: 5px; padding: 9px 12px 2px;
 }
 .quest-done-group.is-open .quest-done-head { margin-bottom: 10px; }
+
+/* ============================================================
+   灰銀の保管庫 (UIの洗練 2026-12)
+   ------------------------------------------------------------
+   設計案は docs/作業ログ/UIの洗練.md。世界設定の三つの理から取っている:
+     灰 … 色を失ったもの。地にする（炉床の灰。真っ黒ではない）
+     銀 … 色を映すもの。構造の線・押せるもの・選択。主役
+     虹 … 色を生むもの（玉虫色）。エーテルが通った所だけ。面を塗らない
+   橙（燠火）は主アクセントから降ろし、熱を持つもの（敵のHP・警告）にだけ残す。
+
+   既存の4,800行を書き換えて回らず、ここで役割の変数を差し替えて上書きする。
+   --ember は「押せるもの・選択中」の役として36か所から使われていたので、
+   値を銀にして意味のほうを保つ。熱の橙は --heat で新しく持つ。
+   ============================================================ */
+@font-face {
+  font-family: "HS Mincho";
+  src: url("assets/fonts/hs-mincho-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --bg: #211f1d;
+  --bg-panel: #2b2825;
+  --bg-panel-2: #34302c;
+  --line: #4a4540;
+  --text: #ebe7df;
+  --text-dim: #aba59b;
+
+  --silver: #c9ccd0;
+  --silver-hot: #eef0f2;
+  --silver-deep: #5f6267;
+  --ember: var(--silver);
+  --ember-hot: var(--silver-hot);
+  --ember-deep: var(--silver-deep);
+
+  --heat: #ff6a2b;
+  --heat-hot: #ffb066;
+  --heat-deep: #7d2f10;
+
+  /* 玉虫。タマムシの羽の翠→青緑→菫。桃まで入れるとホログラムの既定に寄るので入れない */
+  --iri-1: #7fd6a6;
+  --iri-2: #4fb3d0;
+  --iri-3: #9a84e6;
+  --iri: linear-gradient(90deg, var(--iri-1), var(--iri-2) 50%, var(--iri-3));
+
+  --relic: var(--iri-3);
+  --accent: #8cb4e0;
+  --glow-gold: 0 0 22px -8px rgba(201, 204, 208, 0.45);
+  --glow-accent: 0 0 22px -8px rgba(140, 180, 224, 0.45);
+  --sheen: rgba(255, 250, 240, 0.06);
+
+  --font-body: "BIZ UDPGothic", "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", "Meiryo", system-ui, sans-serif;
+  --font-mincho: "HS Mincho", "Shippori Mincho B1", "Hiragino Mincho ProN", "Yu Mincho", serif;
+}
+#app.has-backdrop {
+  --bg-panel: rgba(33, 31, 29, .82);
+  --bg-panel-2: rgba(43, 40, 37, .74);
+  --line: rgba(150, 141, 128, .45);
+  --text-dim: #c4beb4;
+}
+
+html, body { font-family: var(--font-body); }
+body::before {
+  background:
+    radial-gradient(900px 520px at 18% -8%, rgba(201, 204, 208, 0.07), transparent 62%),
+    radial-gradient(1000px 700px at 50% 112%, rgba(79, 179, 208, 0.06), transparent 65%);
+}
+
+/* 見出しと大きな数字は明朝で刻む。字間を少し開け、行送りを詰める */
+.logo, .heading h2, .char-title h2, h1, .sp-bar-value, .sp-value, .stage-title, .cat-title {
+  font-family: var(--font-mincho);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+}
+.logo {
+  background: none;
+  color: var(--silver-hot);
+  filter: none;
+  font-size: 21px;
+}
+#topbar { box-shadow: 0 1px 0 rgba(201, 204, 208, 0.16), 0 14px 30px -26px rgba(0, 0, 0, 1); }
+h3 { letter-spacing: 0.02em; }
+
+/* 主ボタンは銀の板。玉虫で塗らない（虹は通った所だけ） */
+.btn-primary {
+  border-color: var(--silver);
+  background: linear-gradient(180deg, #e4e6e9, #b8bcc1);
+  color: #1d1b19;
+}
+.btn-primary .btn-sub { color: #3d3a36; }
+.btn-primary:hover:not(:disabled) {
+  border-color: var(--silver-hot);
+  box-shadow: 0 0 0 3px rgba(201, 204, 208, 0.22);
+}
+.btn:hover:not(:disabled) { border-color: var(--silver); box-shadow: 0 0 0 3px rgba(201, 204, 208, 0.12); }
+.sp-bar-value { text-shadow: none; }
+
+/* 系統タグは三つの理の色: 物理＝灰、魔術＝玉虫、遺物＝銀 */
+.chip-tag[data-tag="phys"] { color: #c2b9ad; border-color: #c2b9ad55; }
+.chip-tag[data-tag="magi"] { color: var(--iri-2); border-color: #4fb3d066; }
+.chip-tag[data-tag="reli"] { color: var(--silver-hot); border-color: #eef0f255; }
+
+/* 熱を持つものだけ橙に戻す */
+.target-hp-bar { background: linear-gradient(90deg, var(--heat-deep), var(--heat)); }
+.data-version.is-stale { color: var(--heat); }
+.update-bar { border-color: var(--heat); }
+.update-bar-apply { background: var(--heat); color: #1a1206; }
+
+/* 背景の絵は、灰の世界に寄せて彩度だけを落とす。暗くはしない
+   （「ほぼ視認できない」の報告で膜を薄くした経緯がある。上の #backdrop の注記）。
+   青や青緑が飽和したままだと、灰と銀の板が絵の色に呑まれて、画面が「青い画面」になっていた。
+   filter は静止した1枚にだけ掛ける（動かすとスマートフォンで重い）。 */
+#backdrop::before { filter: saturate(.55); }
+#backdrop::after {
+  background:
+    linear-gradient(180deg,
+      rgba(33, 31, 29, .12) 0%,
+      rgba(33, 31, 29, .20) 34%,
+      rgba(33, 31, 29, .28) 72%,
+      rgba(33, 31, 29, .40) 100%);
+}
+
+/* 系統タグの帯も三つの理の色に揃える */
+.tag-bar[data-tag="phys"] .tag-bar-label, .tag-bar[data-tag="phys"] .tag-bar-value { color: #c2b9ad; }
+.tag-bar[data-tag="phys"] .tag-bar-fill { background: #a69d90; }
+.tag-bar[data-tag="magi"] .tag-bar-label, .tag-bar[data-tag="magi"] .tag-bar-value { color: var(--iri-2); }
+.tag-bar[data-tag="magi"] .tag-bar-fill { background: var(--iri); }
+.tag-bar[data-tag="reli"] .tag-bar-label, .tag-bar[data-tag="reli"] .tag-bar-value { color: var(--silver-hot); }
+.tag-bar[data-tag="reli"] .tag-bar-fill { background: linear-gradient(90deg, #8d9197, #eef0f2); }
+
+/* ── 星図 (src/ui/treemap.js) ──
+   分類を色で塗り分けない。光るのは振った系統（玉虫）だけ。振れるノードは銀の縁、開いていない段は沈める。 */
+.tree-view-switch { display: flex; gap: 6px; margin: 0 0 10px; }
+.tree-map .tm-box {
+  position: relative;
+  height: min(72vh, 660px);
+  min-height: 360px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: radial-gradient(circle at 50% 50%, rgba(43, 40, 37, .92) 0, rgba(28, 26, 24, .94) 70%);
+  overflow: hidden;
+  touch-action: none;
+}
+.tm-svg { display: block; width: 100%; height: 100%; cursor: grab; user-select: none; }
+.tm-svg:active { cursor: grabbing; }
+.tm-tier { fill: none; stroke: #45413b; stroke-width: 1.5; }
+.tm-tier.is-locked { stroke-dasharray: 6 9; stroke: #3a3732; }
+.tm-tier-label { fill: var(--text-dim); font-size: 20px; text-anchor: middle; }
+.tm-sector { stroke: rgba(201, 204, 208, .09); stroke-width: 1.2; }
+.tm-cat {
+  fill: var(--silver);
+  font-family: var(--font-mincho); font-weight: 700; font-size: 30px; letter-spacing: .04em;
+  text-anchor: middle; dominant-baseline: middle;
+}
+.tm-link { fill: none; stroke: #57524b; stroke-width: 1.6; }
+.tm-link.is-lit { stroke: url(#tm-iri); stroke-width: 3.4; }
+.tm-core { fill: #2b2825; stroke: rgba(201, 204, 208, .5); stroke-width: 1.5; }
+.tm-sp { fill: var(--silver-hot); font-family: var(--font-mincho); font-weight: 700; font-size: 48px; text-anchor: middle; }
+.tm-sp-label { fill: var(--text-dim); font-size: 18px; text-anchor: middle; }
+.tm-node { cursor: pointer; }
+.tm-node circle, .tm-node rect { fill: #262320; stroke: #6c675f; stroke-width: 2; }
+.tm-node.is-can circle, .tm-node.is-can rect { stroke: var(--silver); }
+.tm-node.is-on circle, .tm-node.is-on rect { fill: url(#tm-iri); stroke: var(--silver-hot); }
+.tm-node .tm-ring { fill: none; stroke: url(#tm-iri); stroke-width: 2; stroke-opacity: .8; }
+.tm-node.is-locked { opacity: .38; }
+.tm-node.is-dim { opacity: .14; }
+.tm-node.is-hit circle, .tm-node.is-hit rect { stroke: var(--silver-hot); stroke-width: 3.5; }
+.tm-node.is-sel circle:not(.tm-ring), .tm-node.is-sel rect { stroke: #fff; stroke-width: 4.5; }
+.tm-node:focus { outline: none; }
+.tm-node:focus-visible circle:not(.tm-ring), .tm-node:focus-visible rect { stroke: var(--accent); stroke-width: 4.5; }
+.tm-zoom { position: absolute; right: 10px; bottom: 10px; display: flex; flex-direction: column; gap: 6px; }
+.tm-zoom button {
+  min-width: 44px; min-height: 44px; padding: 0 8px;
+  border: 1px solid var(--line); border-radius: 10px;
+  background: rgba(33, 31, 29, .88); color: var(--text); font: inherit; font-size: 15px; cursor: pointer;
+}
+.tm-zoom button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tree-map-detail { margin-top: 10px; }
+.tree-map-detail > .hint { margin: 4px 2px; }
+.node.is-maxed { border-color: var(--silver); background: linear-gradient(180deg, #3a3733, #2b2825); }
+.tm-core-inner { fill: none; stroke: rgba(201, 204, 208, .22); stroke-width: 1.2; }
+@media (max-width: 600px) {
+  .tm-zoom { flex-direction: row; right: 8px; bottom: 8px; }
+}
+.tier-tab.is-on { background: linear-gradient(180deg, #3a3733, #262320); }
+@media (max-width: 600px) {
+  .tree-map .tm-box { height: auto; min-height: 0; aspect-ratio: 1 / 1.12; }
+}
+
+/* ── クラスの木（幹 → 分かれ目 → 派生3本） ──
+   選んだ派生の分かれ目だけを玉虫色にする（エーテルが通った所）。閉じた2本は沈める。 */
+.class-tree { margin-top: 12px; }
+.ct-trunk { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; }
+.ct-fork { height: 36px; }
+.ct-fork svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.ct-fork path { fill: none; stroke: #57524b; stroke-width: 2; }
+.ct-fork path.is-lit { stroke: url(#ct-iri); stroke-width: 3.5; }
+.ct-branches { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.ct-branch {
+  display: flex; flex-direction: column; gap: 5px;
+  padding: 8px; border: 1px solid var(--line); border-radius: 12px;
+  background: rgba(33, 31, 29, .55);
+}
+.ct-branch.is-chosen { border-color: var(--silver); }
+.ct-branch.is-closed { opacity: .42; }
+.ct-branch-head { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+.ct-branch-head b { font-family: var(--font-mincho); font-size: 16px; letter-spacing: .04em; }
+.ct-branch-head span { font-size: 11px; color: var(--text-dim); }
+.ct-branch-desc { margin: 0 0 2px; font-size: 11px; color: var(--text-dim); line-height: 1.5; }
+.ct-node {
+  display: flex; align-items: center; gap: 6px; width: 100%;
+  min-height: 44px; padding: 5px 8px;
+  border: 1px solid #4a4540; border-radius: 10px;
+  background: #262320; color: var(--text); font: inherit; text-align: start; cursor: pointer;
+}
+.ct-name { flex: 1 1 auto; font-size: 12px; line-height: 1.3; }
+.ct-level { flex: none; font-size: 11px; color: var(--text-dim); font-variant-numeric: tabular-nums; }
+.ct-node.is-can { border-color: var(--silver); }
+.ct-node.is-on { border-image: var(--iri) 1; border-width: 1px; background: #2e2b27; }
+.ct-node.is-on .ct-level { color: var(--iri-1); }
+.ct-node.is-max { background: #34312c; }
+.ct-node.is-sel { outline: 2px solid var(--silver-hot); outline-offset: 1px; }
+.ct-node.is-closed { cursor: default; }
+.ct-node:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ct-detail { margin-top: 8px; }
+@media (max-width: 600px) {
+  .ct-branches { gap: 5px; }
+  .ct-branch { padding: 6px 5px; }
+  .ct-node { padding: 4px 5px; gap: 3px; }
+  .ct-name { font-size: 11px; }
+}

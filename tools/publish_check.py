@@ -223,8 +223,17 @@ def main():
     except Exception as exc:
         print('知見の索引の突き合わせを実行できませんでした:', exc)
 
+    # 見出しの明朝に、データに出てくる字が全部入っているか。
+    # 足りないと、その字だけ端末のゴシックで出て、1つの名前の中で字体が混ざる。
+    font_short = False
+    try:
+        import build_heading_font
+        font_short = build_heading_font.check() != 0
+    except Exception as exc:
+        print('見出しの字体の突き合わせを実行できませんでした:', exc)
+
     ng = (meta or opaque or brand or secret or email or winpath or user
-          or stale or index_stale)
+          or stale or index_stale or font_short)
     print('\n判定:', '要確認' if ng else 'すべて問題なし')
     return 1 if ng else 0
 
