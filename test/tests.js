@@ -14402,6 +14402,18 @@
         .catch((e) => {
           check('本体が読む JS を確認できた', false, String(e && e.message));
         }))
+      // ── クラスのアイコンが実在するか ──
+      // 暗殺者のアイコン crit.svg がリポジトリに無く、ビルド画面で空のまま 404 を出していた（2026-12 に追加）。
+      // 分類（nodeCategories）の icon は画面に描いていないので対象にしない。
+      .then(() => Promise.all(Object.values(RPG.data.classes).map((/** @type {any} */ c) =>
+        fetch('../assets/ui/' + c.icon + '.svg').then((r) => ({ c, ok: r.ok }))))
+        .then((rs) => {
+          const bad = rs.filter((x) => !x.ok).map((x) => x.c.name + ': ' + x.c.icon + '.svg');
+          check('クラス: アイコンのファイルが全部ある', bad.length === 0, bad.join(' / ') || (rs.length + ' クラス'));
+        })
+        .catch((e) => {
+          check('クラス: アイコンを確かめられた', false, String(e && e.message));
+        }))
       // ── 見出しの明朝に、データの字が全部入っているか (UIの洗練 2026-12) ──
       //
       // 明朝は使う字だけに絞って同梱している（tools/build_heading_font.py）。

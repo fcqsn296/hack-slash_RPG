@@ -64,6 +64,7 @@ W.icon('coin', { size: '15px', color: 'var(--gold)' })
 | `st-counter.svg` | 反撃 | `ic_status_reflect_01` |
 | `st-extra.svg` | 再行動 | `ic_status_haste_01` |
 | `st-defbuff.svg` | 防御強化 | `ic_status_magic-shield_01` |
+| `crit.svg` | 会心（クラス「暗殺者」） | 自作（2026-12。8方向の光芒。素材集の取得元はこの環境から届かなかった） |
 
 全 34 ファイル / 合計 16,382 バイト。
 

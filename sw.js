@@ -150,6 +150,7 @@ const PRECACHE = [
   './assets/ui/arcana-temperance.svg',
   './assets/ui/arcana-wheel.svg',
   './assets/ui/coin.svg',
+  './assets/ui/crit.svg',
   './assets/ui/elem-dark.svg',
   './assets/ui/elem-earth.svg',
   './assets/ui/elem-fire.svg',
