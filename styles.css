@@ -5061,3 +5061,104 @@ h3 { letter-spacing: 0.02em; }
   .ct-node { padding: 4px 5px; gap: 3px; }
   .ct-name { font-size: 11px; }
 }
+
+/* ============================================================
+   板の階層 (UIの洗練 2026-12 の2周目)
+   ------------------------------------------------------------
+   内容も補足も一覧の1行も、同じ角丸の箱だった（生成物の典型4）。さらに角を斜めに落とす
+   加工が一覧の項目すべてに掛かっていて、全部が「同じ切り出しの板」に見えていた。
+   役割で3つに分ける:
+     銘板 … 画面の主な内容。1画面に数枚。角を1つ斜めに落とし、上端に銀の細線
+     行   … 手続きの一覧（依頼・行き先・鍛冶・キャラ選択・セット・闘技場の相手）。
+            箱にしない。区切り線だけで、選んだ行は左に銀の線
+     札   … 物（キャラ・宝箱・装備・フィールド・図鑑・アルカナ）。角丸の札のまま、斜めは落とさない
+   箱の中の箱は外す。主ボタン（銀の板）は画面の主な操作にだけ使い、一覧の中では縁だけにする。
+   ============================================================ */
+
+/* ── 銘板 ── */
+.dest-panel, .starter-guide, .auto-panel, .identify-all, .autosell-section,
+.gacha-panel, .tower-record, .tower-panel, .class-panel, .build-head, .arena-item,
+.build-summary, .level-shop, .char-detail, .gear-toolbar, .skill-order, .dmg-break {
+  border: 1px solid rgba(201, 204, 208, .14);
+  border-radius: 0;
+  background: var(--bg-panel);
+  box-shadow: inset 0 1px 0 rgba(238, 240, 242, .24);
+  clip-path: polygon(0 0, calc(100% - var(--edge)) 0, 100% var(--edge), 100% 100%, 0 100%);
+}
+
+/* ── 行 ── */
+.quest-card, .arena-card, .class-choice, .set-row, .forge-row, .char-row {
+  clip-path: none;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.quest-card { padding: 16px 4px; }
+.arena-card { padding: 16px 4px 16px 14px; border-left: 3px solid var(--cls); }
+.char-row:hover, .forge-row:hover, .class-choice:hover { background: rgba(255, 250, 240, .04); border-color: var(--line); }
+.char-row.is-active, .char-row.is-active.is-party, .forge-row.is-active {
+  background: rgba(201, 204, 208, .10);
+  box-shadow: inset 3px 0 0 var(--silver);
+  border-color: var(--line);
+}
+.class-choice.is-open { border-color: var(--line); background: rgba(201, 204, 208, .06); box-shadow: inset 3px 0 0 var(--silver); }
+.quest-card.is-done { box-shadow: inset 3px 0 0 color-mix(in srgb, var(--ok) 70%, transparent); border-color: var(--line); }
+.quest-card.is-challenge { border-style: solid; }
+.arena-card.is-cleared { border-color: var(--line); border-left-color: var(--ok); }
+
+/* 行き先は板の中の行き先の一覧。箱にせず、押せる所だけ地が灯る */
+.dest-item { border: 0; border-radius: 0; background: transparent; padding: 10px 8px; }
+.dest-item:hover { background: rgba(255, 250, 240, .05); }
+.dest-item.is-spot { background: rgba(201, 204, 208, .08); box-shadow: inset 3px 0 0 var(--silver); }
+
+/* ── 札（物）: 角丸のまま、斜めは落とさない ── */
+.item-card, .field-card { clip-path: none; border-radius: 10px; }
+
+/* ── 箱の中の箱を外す ── */
+.stat {
+  border: 0; border-left: 1px solid var(--line); border-radius: 0;
+  background: none; padding: 2px 10px;
+}
+.tag-summary { border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; padding: 10px 0 0; }
+.quest-reward, .tower-next, .autosell-run, .quest-progress { background: none; padding: 0; border-radius: 0; }
+.arena-gimmicks {
+  border: 0; border-left: 2px solid color-mix(in srgb, var(--danger) 55%, transparent);
+  border-radius: 0; background: none; padding: 2px 0 2px 12px;
+}
+.innate { clip-path: none; border: 0; border-left: 3px solid var(--relic); background: none; padding: 4px 0 4px 14px; }
+.class-panel::before, .build-summary::before { display: none; }
+
+/* ── 主ボタンは画面の主な操作にだけ。一覧の中では縁だけの釦にする ── */
+.quest-card .btn-primary, .arena-card .btn-primary {
+  background: transparent;
+  color: var(--silver-hot);
+  border-color: var(--silver);
+}
+.quest-card .btn-primary:hover:not(:disabled), .arena-card .btn-primary:hover:not(:disabled) {
+  background: rgba(201, 204, 208, .10);
+}
+
+/* 角を落とした名残りの飾り線（左上の断面）は、斜めを落とさなくなった行と札では外す */
+.field-card::before, .arena-card::before, .quest-card::before, .item-card::before,
+.class-choice::before, .innate::before, .skill-order::before { display: none; }
+
+/* 行の一覧は、一覧ごと1枚の銘板に載せる。行が背景の絵に直に乗ると、明るい絵の所で文字が沈む */
+.quest-list, .arena-list, .tower-tier-rows {
+  display: grid;
+  gap: 0;
+  padding: 0 14px;
+  border: 1px solid rgba(201, 204, 208, .14);
+  background: var(--bg-panel);
+  box-shadow: inset 0 1px 0 rgba(238, 240, 242, .24);
+  clip-path: polygon(0 0, calc(100% - var(--edge)) 0, 100% var(--edge), 100% 100%, 0 100%);
+}
+.quest-list > :last-child, .arena-list > :last-child, .tower-tier-rows > :last-child { border-bottom: 0; }
+.tower-tier { border-radius: 0; background: none; border-bottom: 1px solid var(--line); }
+
+/* 能力値の2段目も箱を外す（.stat と同じ） */
+.summary-item {
+  border: 0; border-left: 1px solid var(--line); border-radius: 0;
+  background: none; padding: 2px 10px;
+}
